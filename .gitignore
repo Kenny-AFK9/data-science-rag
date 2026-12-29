@@ -1,0 +1,10 @@
+.rag-venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+index_data/
+demo_index_data/
+First_RAG/
+RAG_PROJECT_CHECKPOINT.md
