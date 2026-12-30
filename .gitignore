@@ -7,4 +7,4 @@ __pycache__/
 index_data/
 demo_index_data/
 First_RAG/
-RAG_PROJECT_CHECKPOINT.md
+RAG_PROJECT_CHECKPOINT*.md
