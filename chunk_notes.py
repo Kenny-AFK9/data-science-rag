@@ -1,36 +1,45 @@
-# Import the loaded documents
+# Import documents and chunking settings
 from load_notes import documents
+from config import CHUNKER
+from markdown_chunker import chunk_markdown
 
-# Set the chunk size and overlap
 CHUNK_SIZE = 1000
 OVERLAP = 150
 
-# Store chunks from all documents
-chunks = []
 
-# Iterate over all documents
-for document in documents:
-    # Get the current document text
-    text = document['text']
+# Fixed-size baseline
+def chunk_fixed(text):
+    result = []
     start = 0
 
-    # Split the current document into chunks
     while start < len(text):
         end = min(start + CHUNK_SIZE, len(text))
+        result.append(text[start:end])
 
-        # Save the chunk with its source metadata
-        chunks.append({
-            'title': document['title'],
-            'path': document['path'],
-            'text': text[start:end]
-        })
-
-        # Stop at the end of the current document
         if end == len(text):
             break
 
-        # Move to the next chunk
         start = end - OVERLAP
 
-# Display the total number of chunks
-print(f'Created chunks: {len(chunks)}')
+    return result
+
+
+# Build chunks using the selected algorithm
+chunks = []
+
+for document in documents:
+    text = document['text']
+
+    if CHUNKER == 'markdown':
+        parts = chunk_markdown(text, max_size=CHUNK_SIZE)
+    else:
+        parts = chunk_fixed(text)
+
+    for part in parts:
+        chunks.append({
+            'title': document['title'],
+            'path': document['path'],
+            'text': part
+        })
+
+print(f'Created chunks: {len(chunks)} (algorithm: {CHUNKER})')
