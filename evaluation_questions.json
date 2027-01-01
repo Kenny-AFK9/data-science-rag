@@ -69,5 +69,145 @@
     "expected_answer": null,
     "expected_source": null,
     "expected_evidence": null
+  },
+    {
+    "id": 11,
+    "question": "What is data leakage?",
+    "expected_answer": "Information unavailable at prediction time becomes available during training.",
+    "expected_source": "data_leakage.md",
+    "expected_evidence": "information unavailable at prediction time"
+  },
+  {
+    "id": 12,
+    "question": "На каких данных нужно обучать preprocessing?",
+    "expected_answer": "Только на обучающей выборке.",
+    "expected_source": "data_leakage.md",
+    "expected_evidence": "preprocessing only on the training data"
+  },
+  {
+    "id": 13,
+    "question": "What percentage of rows in the dataset contain data leakage?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+    {
+    "id": 14,
+    "question": "What is the purpose of the training set?",
+    "expected_answer": "To learn model parameters.",
+    "expected_source": "dataset_split.md",
+    "expected_evidence": "learn model parameters"
+  },
+  {
+    "id": 15,
+    "question": "Для чего нужна валидационная выборка?",
+    "expected_answer": "Для сравнения моделей и настройки гиперпараметров.",
+    "expected_source": "dataset_split.md",
+    "expected_evidence": "compare models and tune hyperparameters"
+  },
+  {
+    "id": 16,
+    "question": "When should the test set be used?",
+    "expected_answer": "For final evaluation after model selection.",
+    "expected_source": "dataset_split.md",
+    "expected_evidence": "after model selection"
+  },
+  {
+    "id": 17,
+    "question": "Какую точную долю датасета выделить под test set?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+    {
+    "id": 18,
+    "question": "Что измеряет precision?",
+    "expected_answer": "Долю истинно положительных среди предсказанных положительных объектов.",
+    "expected_source": "classification_metrics.md",
+    "expected_evidence": "predicted positives that are truly positive"
+  },
+  {
+    "id": 19,
+    "question": "What does recall measure?",
+    "expected_answer": "The fraction of actual positives identified by the model.",
+    "expected_source": "classification_metrics.md",
+    "expected_evidence": "actual positives identified by the model"
+  },
+  {
+    "id": 20,
+    "question": "Which metric should we prioritize when missing positive cases is costly?",
+    "expected_answer": "Recall.",
+    "expected_source": "classification_metrics.md",
+    "expected_evidence": "missing positive cases is costly"
+  },
+  {
+    "id": 21,
+    "question": "What precision score did our trained classification model achieve?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+    {
+    "id": 22,
+    "question": "What is class imbalance?",
+    "expected_answer": "One class is much more frequent than another.",
+    "expected_source": "class_imbalance.md",
+    "expected_evidence": "one class is much more frequent"
+  },
+  {
+    "id": 23,
+    "question": "Почему accuracy может вводить в заблуждение при дисбалансе классов?",
+    "expected_answer": "Модель может предсказывать преимущественно класс большинства.",
+    "expected_source": "class_imbalance.md",
+    "expected_evidence": "predict mostly the majority class"
+  },
+  {
+    "id": 24,
+    "question": "Which dataset should resampling be applied to?",
+    "expected_answer": "Only the training data.",
+    "expected_source": "class_imbalance.md",
+    "expected_evidence": "resampling only to the training data"
+  },
+  {
+    "id": 25,
+    "question": "Как class weights помогают при дисбалансе?",
+    "expected_answer": "Увеличивают штраф за ошибки на объектах миноритарного класса.",
+    "expected_source": "class_imbalance.md",
+    "expected_evidence": "larger penalty to errors on minority-class examples"
+  },
+  {
+    "id": 26,
+    "question": "What is the exact minority-class proportion in our dataset?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+    {
+    "id": 27,
+    "question": "How many folds are used for training in each K-fold iteration?",
+    "expected_answer": "K minus one folds.",
+    "expected_source": "cross_validation.md",
+    "expected_evidence": "trains on K minus one folds"
+  },
+  {
+    "id": 28,
+    "question": "Как обобщаются результаты cross-validation?",
+    "expected_answer": "Вычисляется средняя метрика по фолдам.",
+    "expected_source": "cross_validation.md",
+    "expected_evidence": "mean score across folds"
+  },
+  {
+    "id": 29,
+    "question": "What does variability across fold scores indicate?",
+    "expected_answer": "Sensitivity of model performance to different data splits.",
+    "expected_source": "cross_validation.md",
+    "expected_evidence": "sensitive performance is to different data splits"
+  },
+  {
+    "id": 30,
+    "question": "What was the mean cross-validation ROC-AUC of our latest model?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
   }
 ]

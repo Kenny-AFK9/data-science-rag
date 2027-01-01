@@ -59,6 +59,12 @@ This is a working MVP. Retrieval quality, Markdown-aware chunking, citation vali
 
 Private notes and generated indexes are excluded from the repository.
 
+## Automatic Index Updates
+
+In private mode, the assistant detects Markdown note changes before retrieval and updates only new or modified embeddings. Deleted chunks are removed, and unchanged embeddings are reused.
+
+The index is stored in an atomic `index_snapshot.npz` file. Existing legacy index files can be migrated automatically. Demo mode uses a fixed index by default; set `RAG_AUTO_UPDATE=1` to enable automatic updates.
+
 ## Author
 
 Denis Silaev

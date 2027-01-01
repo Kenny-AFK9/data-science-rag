@@ -24,22 +24,28 @@ def chunk_fixed(text):
     return result
 
 
-# Build chunks using the selected algorithm
-chunks = []
+# Build chunks on demand.
+def build_chunks(documents, algorithm=CHUNKER):
+    chunks = []
 
-for document in documents:
-    text = document['text']
+    for document in documents:
+        text = document['text']
 
-    if CHUNKER == 'markdown':
-        parts = chunk_markdown(text, max_size=CHUNK_SIZE)
-    else:
-        parts = chunk_fixed(text)
+        if algorithm == 'markdown':
+            parts = chunk_markdown(text, max_size=CHUNK_SIZE)
+        else:
+            parts = chunk_fixed(text)
 
-    for part in parts:
-        chunks.append({
-            'title': document['title'],
-            'path': document['path'],
-            'text': part
-        })
+        for part in parts:
+            chunks.append({
+                'title': document['title'],
+                'path': document['path'],
+                'text': part
+            })
 
-print(f'Created chunks: {len(chunks)} (algorithm: {CHUNKER})')
+    print(f'Created chunks: {len(chunks)} (algorithm: {algorithm})')
+    return chunks
+
+
+# Preserve compatibility with the existing embedding pipeline.
+chunks = build_chunks(documents)

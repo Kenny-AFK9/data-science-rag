@@ -1,36 +1,31 @@
-# Import the Path class
 from pathlib import Path
-
-# Import the configured notes directory
 from config import NOTES_PATH
 
-# Find all Markdown files recursively
-files = sorted(NOTES_PATH.rglob('*.md'))
 
-# Display the number of files
-print(f'Found notes: {len(files)}')
+# Load Markdown documents on demand.
+def load_documents(notes_path=NOTES_PATH):
+    root = Path(notes_path)
+    if not root.is_dir():
+        raise FileNotFoundError(root)
 
-# Create an empty list for documents
-documents = []
+    files = sorted(root.rglob('*.md'))
+    print(f'Found notes: {len(files)}')
+    documents = []
 
-# Process each Markdown file
-for file in files:
-    # Read the note content
-    text = file.read_text(encoding='utf-8')
+    for file in files:
+        text = file.read_text(encoding='utf-8')
+        if not text.strip():
+            continue
 
-    # Skip empty notes
-    if not text.strip():
-        continue
+        documents.append({
+            'title': file.stem,
+            'path': str(file.relative_to(root)),
+            'text': text
+        })
 
-    # Store the note and its metadata
-    document = {
-        'title': file.stem,
-        'path': str(file.relative_to(NOTES_PATH)),
-        'text': text
-    }
+    print(f'Loaded documents: {len(documents)}')
+    return documents
 
-    # Add the document to the list
-    documents.append(document)
 
-# Display the number of loaded documents
-print(f'Loaded documents: {len(documents)}')
+# Preserve compatibility with the existing chunking pipeline.
+documents = load_documents()

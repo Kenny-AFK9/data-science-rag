@@ -98,3 +98,41 @@ The revised pipeline reduced average answerable-query latency by approximately 7
 - Tests verified rejection of missing images, external URLs, and paths outside the test corpus.
 
 These results are limited to the tested synthetic dataset and image cases. They do not establish complete factual grounding, comprehensive Markdown support, or production-level performance.
+
+## Extended Evaluation — 30 Questions
+
+The benchmark corpus contains 8 synthetic Data Science notes and 30 questions: 22 answerable and 8 unanswerable. Both chunking methods use the same multilingual E5 embedding model, cosine similarity, corpus, and retrieval settings.
+
+### Retrieval Results
+
+| Metric | Fixed-size | Markdown-aware |
+|---|---:|---:|
+| Number of chunks | 9 | 20 |
+| Hit@1 | 17/22 (77.3%) | 21/22 (95.5%) |
+| Hit@3 | 22/22 (100%) | 22/22 (100%) |
+
+Markdown-aware chunking improved Hit@1 by 18.2 percentage points. For Question 15, the expected evidence was retrieved at rank 2 rather than rank 1.
+
+### Generation Results
+
+Manual evaluation using Markdown-aware chunking and top_k=3:
+
+| Metric | Result |
+|---|---:|
+| Core answer accuracy | 22/22 (100%) |
+| Supporting citation for core answer | 22/22 (100%) |
+| Correct abstention | 8/8 (100%) |
+| Mean end-to-end latency (answerable) | 10.68 s |
+| Mean end-to-end latency (unanswerable) | 8.10 s |
+
+### Limitations
+
+The benchmark is small and synthetic; these results do not establish general accuracy on unseen documents. Some generated explanations contain overly strong claims or unnecessary source labels. Core answer accuracy and citation support do not guarantee full faithfulness of every statement. Latency was measured in one local run and may vary.
+
+## Incremental Indexing
+
+The index supports automatic refresh in private mode and reuses embeddings for unchanged input texts. New or modified chunks are encoded, while deleted chunks are excluded. Chunks and embeddings are stored together in an atomic snapshot.
+
+Automated tests verify initial indexing, unchanged data, modification, addition, deletion, snapshot integrity, and automatic refresh before retrieval.
+
+In a local private-corpus test, only 8 of 6,317 chunks required recomputation; the other 6,309 embeddings were reused. A subsequent query without changes required zero recomputations. No private source content or index files are included in the repository.

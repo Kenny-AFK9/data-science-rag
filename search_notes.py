@@ -1,52 +1,63 @@
-# Import the required libraries
+import os
 import json
 import numpy as np
-# Import the configured index directory
-from config import INDEX_DIR
+from config import MODE, INDEX_DIR
+from index_manager import refresh_index, EMBEDDING_MODEL
+from incremental_index import load_snapshot
 from sentence_transformers import SentenceTransformer
 
-# Load the saved embeddings
-embeddings = np.load(INDEX_DIR / 'embeddings.npy')
+# Enable automatic updates for the private knowledge base.
+AUTO_UPDATE = os.getenv('RAG_AUTO_UPDATE', '1' if MODE == 'private' else '0') == '1'
 
-# Load the original chunks
-with open(INDEX_DIR / 'chunks.json', encoding='utf-8') as file:
-    chunks = json.load(file)
 
-# Check that vectors and chunks have matching counts
-assert len(embeddings) == len(chunks)
+# Load the saved index from either supported format.
+def read_index():
+    if (INDEX_DIR / 'index_snapshot.npz').exists():
+        chunks, embeddings, _ = load_snapshot(INDEX_DIR)
+    else:
+        embeddings = np.load(INDEX_DIR / 'embeddings.npy', allow_pickle=False)
+        with open(INDEX_DIR / 'chunks.json', encoding='utf-8') as file:
+            chunks = json.load(file)
 
-# Load the local embedding model
+    if embeddings.ndim != 2 or len(embeddings) != len(chunks):
+        raise ValueError('Invalid index data')
+    return chunks, embeddings
+
+
+# Load the local embedding model.
 model = SentenceTransformer(
-    'intfloat/multilingual-e5-small',
+    EMBEDDING_MODEL,
     device='cpu',
     local_files_only=True
 )
 
-# Define a reusable retrieval function
+
+# Define a reusable retrieval function.
 def retrieve(question, top_k=5):
-    # Convert the question into a normalized vector
+    if AUTO_UPDATE:
+        chunks, embeddings, recomputed = refresh_index(model)
+        print(f'Recomputed chunks: {recomputed}')
+    else:
+        chunks, embeddings = read_index()
+
     query_embedding = model.encode(
         'query: ' + question,
         normalize_embeddings=True
     )
 
-    # Compute similarity scores for all chunks
     scores = embeddings @ query_embedding
-
-    # Select the indices of the most relevant chunks
     indices = np.argsort(scores)[-top_k:][::-1]
 
-    # Collect the matching chunks and their scores
     results = []
     for index in indices:
         result = chunks[index].copy()
         result['score'] = float(scores[index])
         results.append(result)
 
-    # Return the retrieved chunks
     return results
 
-# Run a terminal test only when this file is executed directly
+
+# Run a terminal test only when executed directly.
 if __name__ == '__main__':
     question = input('Enter your question: ')
     results = retrieve(question)
