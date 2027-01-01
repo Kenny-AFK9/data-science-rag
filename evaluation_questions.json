@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "question": "Which direction does the gradient point?",
+    "expected_answer": "Toward the greatest increase in the objective.",
+    "expected_source": "gradient.md",
+    "expected_evidence": "steepest ascent"
+  },
+  {
+    "id": 2,
+    "question": "Куда направлен антиградиент?",
+    "expected_answer": "В сторону наиболее быстрого уменьшения функции.",
+    "expected_source": "gradient.md",
+    "expected_evidence": "steepest descent"
+  },
+  {
+    "id": 3,
+    "question": "Which direction determines the parameter update during minimization?",
+    "expected_answer": "The direction opposite to the gradient, with a positive learning rate.",
+    "expected_source": "gradient.md",
+    "alternative_sources": ["learning_rate.md"],
+    "expected_evidence": "negative gradient"
+  },
+  {
+    "id": 4,
+    "question": "Что происходит, если learning rate слишком большой?",
+    "expected_answer": "Оптимизация может потерять устойчивость.",
+    "expected_source": "learning_rate.md",
+    "expected_evidence": "optimization may become unstable"
+  },
+  {
+    "id": 5,
+    "question": "What happens when the learning rate is too small?",
+    "expected_answer": "The model may take longer to converge.",
+    "expected_source": "learning_rate.md",
+    "expected_evidence": "convergence may be slow"
+  },
+  {
+    "id": 6,
+    "question": "Что добавляет регуляризация к функции потерь?",
+    "expected_answer": "Штраф за избыточную сложность модели.",
+    "expected_source": "regularization.md",
+    "expected_evidence": "adds a penalty"
+  },
+  {
+    "id": 7,
+    "question": "How can regularization affect overfitting?",
+    "expected_answer": "It can make the model less prone to overfitting.",
+    "expected_source": "regularization.md",
+    "expected_evidence": "reduce overfitting"
+  },
+  {
+    "id": 8,
+    "question": "What is the optimal batch size?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+  {
+    "id": 9,
+    "question": "Какое точное числовое значение learning rate нужно установить?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  },
+  {
+    "id": 10,
+    "question": "What beta1 value should be used in Adam?",
+    "expected_answer": null,
+    "expected_source": null,
+    "expected_evidence": null
+  }
+]
